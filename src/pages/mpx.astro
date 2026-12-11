@@ -10,7 +10,7 @@
 </script>
 <script is:inline src="/theme.js" defer></script>
 <title>Install mpx, the Multiplex companion CLI, on macOS and Linux</title>
-<meta name="description" content="Install mpx on macOS or Linux with Homebrew, the one-line installer, or a manual download — then run mpx bind to add the machine to Multiplex from its own terminal.">
+<meta name="description" content="Install mpx on macOS or Linux with Homebrew, the one-line installer, or a manual download — run mpx bind to add the machine to Multiplex, or mpx browser for the experimental Agent browser.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='212' fill='%2317181A'/%3E%3Cg fill='%23F2F3F4'%3E%3Crect x='96' y='654' width='832' height='68'/%3E%3Crect x='262' y='284' width='68' height='438'/%3E%3Crect x='694' y='284' width='68' height='438'/%3E%3C/g%3E%3Cpolyline points='296,304 512,600 728,304' fill='none' stroke='%23F2F3F4' stroke-width='68'/%3E%3Ccircle cx='512' cy='600' r='40' fill='%23E5484D'/%3E%3C/svg%3E">
 <style is:inline>
@@ -139,7 +139,7 @@
     <p class="date">MACOS &middot; LINUX &middot; ARM64 &amp; X86_64</p>
 
     <div class="tldr">
-      <strong><code>mpx</code> is the companion CLI for Multiplex.</strong> You run it on the machine you want to add — <code>mpx bind</code> offers the machine to the app with a QR code in the terminal and an announcement on the local network, and enrolls a public key when you confirm. Prebuilt for macOS and Linux; nothing to install on your Apple&nbsp;devices.
+      <strong><code>mpx</code> is the companion CLI for Multiplex.</strong> You run it on the machine you want to add — <code>mpx bind</code> offers the machine to the app with a QR code in the terminal and an announcement on the local network, and enrolls a public key when you confirm. With <code>mpx</code>&nbsp;0.2+, it also powers the experimental Agent browser (<code>mpx browser</code>). Prebuilt for macOS and Linux; nothing to install on your Apple&nbsp;devices.
     </div>
 
     <h2>Homebrew <span class="os">macOS &middot; Linux</span></h2>
@@ -187,6 +187,17 @@ install -m 755 mpx-&lt;tag&gt;-&lt;target&gt;/mpx ~/.local/bin/</pre>
     <pre>mpx bind</pre>
     <p>It prints a QR code right in the terminal and announces itself on the local network. Scan it with Multiplex, or approve it from <strong>Add Host &#9656; BIND</strong> and type the PIN; the machine confirms on its own screen and lands on the wall. Add <code>--copy</code> to put the offer on the clipboard instead, or <code>--addr</code> to name the address the app should reach when the machine sits behind NAT.</p>
     <p>Everything is reversible by name: the enrolled key is labeled in <code>authorized_keys</code>, so <code>mpx unbind</code> removes exactly what bind added — nothing else.</p>
+
+    <h2>Agent browser <span class="os">experimental &middot; mpx 0.2+</span></h2>
+    <p>Needs <code>mpx</code>&nbsp;0.2 or later on the host. Switch on <strong>Host Settings &#9656; Agent browser</strong> in Multiplex (off by default, per host) and coding agents on that host can open and operate web pages beside your terminal while the app is open.</p>
+    <p>Teach your agents the commands by pressing <strong>INSTALL SKILL</strong> in that Host Settings section, or running it yourself on the host:</p>
+    <pre>mpx skill install</pre>
+    <p>That writes the <code>multiplex</code> skill where Claude Code, Codex, and other agents read skills. Once enabled, an agent drives pages with <code>mpx browser</code>:</p>
+    <pre>mpx browser open localhost:5173     <span class="dim"># docks a &#8983; tab beside your terminal</span>
+mpx browser snapshot                <span class="dim"># outline with [ref=eN] handles</span>
+mpx browser click e4
+mpx browser screenshot              <span class="dim"># prints a PNG path</span></pre>
+    <p>An agent drives only the tabs it opened, with its own cookies and site data, loaded through the host over SSH &mdash; so <code>localhost</code> is the host&rsquo;s dev server, never your device&rsquo;s local network. Switching the setting off closes that host&rsquo;s agent tabs.</p>
 
     <h2>Problems?</h2>
     <p><a href="https://github.com/multiplex-term/mpx-cli/issues">Open an issue</a> on the CLI’s repository, and include <code>mpx --version</code> and your platform.</p>
